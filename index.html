@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flipkart Pro – Login & Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#050816;
+      --panel:#050814;
+      --panel-soft:#0b1020;
+      --accent:#6366f1;
+      --accent-2:#ec4899;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --radius-xl:26px;
+      --shadow-main:0 32px 80px rgba(0,0,0,0.85);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      min-height:100vh;
+      font-family:"Poppins",sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #111827 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #1f2937 0, transparent 55%),
+        radial-gradient(circle at 50% 100%, #020617 0, transparent 60%),
+        var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .app-wrapper{
+      width:100%;
+      max-width:1320px;
+      min-height:620px;
+      max-height:820px;
+      background:
+        radial-gradient(circle at 0 0, rgba(99,102,241,0.28), transparent 65%),
+        radial-gradient(circle at 100% 0, rgba(236,72,153,0.24), transparent 65%),
+        radial-gradient(circle at 50% 100%, rgba(15,23,42,1), transparent 70%),
+        var(--panel);
+      border-radius:var(--radius-xl);
+      border:1px solid rgba(148,163,184,0.45);
+      box-shadow:var(--shadow-main);
+      display:grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      overflow:hidden;
+      position:relative;
+    }
+    .app-wrapper::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius:inherit;
+      background:radial-gradient(circle at 0 0,rgba(129,140,248,0.5),transparent 60%),
+                 radial-gradient(circle at 100% 0,rgba(248,113,113,0.45),transparent 60%);
+      opacity:0.16;
+      pointer-events:none;
+    }
+    .left-panel{
+      background:linear-gradient(155deg,#020617,#020617 40%,#020518);
+      border-right:1px solid rgba(15,23,42,0.95);
+      padding:32px 32px 26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+    }
+    .brand-row{display:flex;align-items:center;gap:12px;}
+    .brand-logo{
+      width:48px;height:48px;border-radius:16px;padding:2px;
+      background:conic-gradient(from 210deg,#6366f1,#ec4899,#22c55e,#6366f1);
+    }
+    .brand-inner{
+      width:100%;height:100%;border-radius:14px;
+      background:radial-gradient(circle at 30% 0%,#111827,#020617);
+      display:flex;align-items:center;justify-content:center;
+      font-size:16px;font-weight:700;letter-spacing:1px;
+    }
+    .brand-text{display:flex;flex-direction:column;}
+    .brand-title{font-size:19px;font-weight:600;letter-spacing:.03em;}
+    .brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);}
+    .preview-box{
+      margin-top:32px;border-radius:22px;
+      background:radial-gradient(circle at 0% 0%,rgba(59,130,246,0.3),transparent 55%),
+                 radial-gradient(circle at 100% 0%,rgba(236,72,153,0.28),transparent 60%),
+                 #020617;
+      border:1px solid rgba(148,163,184,0.6);
+      padding:22px 20px 20px;position:relative;overflow:hidden;
+    }
+    .preview-tag{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#cbd5f5;margin-bottom:8px;}
+    .preview-title{font-size:18px;font-weight:600;margin-bottom:4px;}
+    .preview-sub{font-size:12px;color:var(--muted);max-width:260px;}
+    .preview-pills{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px;}
+    .preview-pill{
+      font-size:11px;padding:5px 10px;border-radius:999px;
+      border:1px solid rgba(148,163,184,0.7);background:rgba(15,23,42,0.9);
+    }
+    .preview-orbit{
+      position:absolute;right:-46px;bottom:-46px;width:190px;height:190px;
+      border-radius:999px;border:1px dashed rgba(129,140,248,0.45);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .preview-orbit::before{
+      content:"";width:92px;height:92px;border-radius:999px;
+      background:radial-gradient(circle at 30% 0%,rgba(248,250,252,0.9),rgba(148,163,184,0.1));
+      box-shadow:0 24px 50px rgba(15,23,42,0.95);
+    }
+    .left-footer{
+      font-size:11px;color:var(--muted);margin-top:28px;
+      border-top:1px dashed rgba(55,65,81,0.9);padding-top:10px;
+    }
+    .right-panel{
+      background:radial-gradient(circle at 0 0,rgba(56,189,248,0.26),transparent 55%),
+                 radial-gradient(circle at 100% 0,rgba(129,140,248,0.22),transparent 55%),
+                 radial-gradient(circle at 50% 100%,rgba(15,23,42,0.95),transparent 65%),
+                 var(--panel-soft);
+      padding:30px 32px 26px;
+      display:flex;flex-direction:column;
+      position:relative;
+    }
+    #loginSection{
+      margin:auto;
+      width:100%;
+      max-width:420px;
+      position:relative;
+    }
+    #loginSection::before{
+      content:"";
+      position:absolute;
+      right:-80px;bottom:-80px;
+      width:220px;height:220px;
+      border-radius:999px;
+      background:radial-gradient(circle,rgba(236,72,153,0.45),transparent 60%);
+      opacity:.4;
+      filter:blur(2px);
+      pointer-events:none;
+    }
+    #loginSection::after{
+      content:"";
+      position:absolute;
+      left:-60px;top:-80px;
+      width:160px;height:160px;
+      border-radius:999px;
+      border:1px dashed rgba(148,163,184,0.4);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .login-title{font-size:24px;font-weight:600;margin-bottom:6px;}
+    .login-sub{font-size:12px;color:var(--muted);margin-bottom:20px;}
+    .login-card{
+      border-radius:18px;background:rgba(15,23,42,0.96);
+      border:1px solid rgba(148,163,184,0.7);
+      padding:20px 18px 18px;box-shadow:0 20px 40px rgba(15,23,42,0.95);
+      position:relative;
+      z-index:1;
+    }
+    .field-row{margin-bottom:13px;}
+    .field-label{font-size:12px;margin-bottom:5px;}
+    .field-input{
+      width:100%;border-radius:11px;border:1px solid rgba(75,85,99,0.9);
+      background:#020617;padding:9px 11px;color:var(--text);font-size:13px;
+      outline:none;transition:border-color .15s,box-shadow .15s;
+    }
+    .field-input:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px rgba(99,102,241,0.5);
+    }
+    .login-inline{
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:12px;
+    }
+    .remember-check{display:flex;align-items:center;gap:5px;}
+    .login-btn{
+      width:100%;border:none;border-radius:999px;
+      padding:10px 13px;margin-top:4px;
+      background:linear-gradient(135deg,#6366f1,#ec4899);
+      color:#f9fafb;font-size:13px;font-weight:500;
+      cursor:pointer;box-shadow:0 18px 40px rgba(79,70,229,0.8);
+      transition:transform .12s,box-shadow .12s,filter .12s;
+    }
+    .login-btn:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.05);
+      box-shadow:0 22px 55px rgba(79,70,229,0.95);
+    }
+    .login-meta{font-size:11px;color:var(--muted);margin-top:11px;text-align:center;}
+    #ordersSection{
+      display:none;
+      height:100%;
+      min-height:0;
+      flex-direction:column;
+    }
+    .orders-header{
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+    }
+    .orders-title{font-size:22px;font-weight:600;}
+    .orders-sub{font-size:12px;color:var(--muted);}
+    .user-pill{
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      background:radial-gradient(circle at 0 0,rgba(129,140,248,0.3),transparent 65%),
+                 rgba(15,23,42,0.98);
+      border:1px solid rgba(148,163,184,0.8);
+      display:flex;align-items:center;gap:8px;
+      box-shadow:0 6px 16px rgba(15,23,42,0.95);
+    }
+    .user-avatar-ring{
+      padding:2px;
+      border-radius:999px;
+      background:conic-gradient(from 210deg,#6366f1,#ec4899,#22c55e,#6366f1);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .user-avatar{
+      width:24px;height:24px;border-radius:999px;
+      background:#020617;
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:600;
+      color:#e5e7eb;
+    }
+    .user-email-text{
+      max-width:150px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .balance-pill{
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(6,78,59,0.9);
+      border:1px solid rgba(22,163,74,1);
+      font-size:11px;
+      color:#bbf7d0;
+      box-shadow:0 0 0 1px rgba(15,23,42,1);
+    }
+    .logout-btn{
+      border:none;margin-left:4px;
+      border-radius:999px;padding:4px 8px;
+      background:#111827;color:var(--muted);
+      font-size:10px;cursor:pointer;
+      border:1px solid rgba(148,163,184,0.7);
+      transition:all .12s;
+    }
+    .logout-btn:hover{
+      background:#b91c1c;
+      border-color:#fecaca;
+      color:#fee2e2;
+    }
+    .orders-tools{
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:12px;margin-bottom:12px;
+    }
+    .orders-tools > div:first-child{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:6px;
+    }
+    .pill-filter{
+      width:100%;
+      text-align:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.55);
+      background:rgba(15,23,42,0.9);
+      color:var(--muted);
+      cursor:pointer;
+      transition:all .12s;
+      white-space:nowrap;
+      font-size:11px;
+    }
+    .pill-filter.active,
+    .pill-filter:hover{
+      background:rgba(37,99,235,0.35);
+      border-color:rgba(96,165,250,0.9);
+      color:#e5e7eb;
+    }
+    .search-box{
+      display:flex;align-items:center;border-radius:999px;
+      padding:6px 10px;border:1px solid rgba(148,163,184,0.6);
+      background:rgba(15,23,42,0.96);gap:7px;
+    }
+    .search-icon{
+      width:16px;height:16px;border-radius:999px;
+      border:1px solid rgba(148,163,184,0.6);
+      display:flex;align-items:center;justify-content:center;
+      font-size:9px;color:var(--muted);
+    }
+    .search-input{
+      border:none;outline:none;background:transparent;
+      color:var(--text);font-size:12px;width:170px;
+    }
+    .search-input::placeholder{color:var(--muted);}
+    .orders-list{
+      flex:1;
+      min-height:0;
+      margin-top:4px;
+      padding:10px;
+      border-radius:18px;
+      background:radial-gradient(circle at 0 0,rgba(37,99,235,0.22),transparent 60%),
+                 rgba(15,23,42,0.98);
+      overflow-y:auto;
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-auto-rows:auto;
+      align-items:start;
+      gap:16px;
+    }
+    .order-card{
+      border-radius:18px;
+      border:1px solid rgba(55,65,81,0.9);
+      background:radial-gradient(circle at 0 0,rgba(15,23,42,1),transparent 65%),
+                 rgba(15,23,42,0.98);
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      transition:transform .12s,box-shadow .12s,border-color .12s;
+      cursor:pointer;
+    }
+    .order-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 35px rgba(15,23,42,0.96);
+      border-color:rgba(129,140,248,0.95);
+    }
+    .thumb-wrap{
+      position:relative;
+      width:100%;
+      height:120px;
+      border-radius:14px;
+      background:#020617;
+      overflow:hidden;
+      border:1px solid rgba(55,65,81,0.9);
+      flex-shrink:0;
+    }
+    .thumb-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center center;
+      display:block;
+    }
+    .thumb-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(15,23,42,0.7),transparent 70%);
+      pointer-events:none;
+    }
+    .order-main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:8px;
+      padding-top:8px;
+    }
+    .order-row-top{
+      display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;
+    }
+    .order-id{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#c7d2fe;}
+    .order-date{font-size:10px;color:var(--muted);}
+    .badge{
+      font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid transparent;
+    }
+    .badge.shipped{border-color:rgba(59,130,246,0.9);background:rgba(37,99,235,0.22);color:#bfdbfe;}
+    .badge.delivered{border-color:rgba(34,197,94,0.93);background:rgba(22,163,74,0.2);color:#bbf7d0;}
+    .badge.processing{border-color:rgba(234,179,8,0.9);background:rgba(234,179,8,0.17);color:#fef9c3;}
+    .product-main-name{
+      font-size:12px;
+      font-weight:600;
+      color:#e5e7eb;
+      margin-top:2px;
+      line-height:1.3;
+    }
+    .product-sub{
+      font-size:10px;
+      color:var(--muted);
+      line-height:1.2;
+    }
+    .order-items{font-size:10px;color:var(--muted);}
+    .items-tags{display:flex;flex-wrap:wrap;gap:4px;}
+    .tag{
+      padding:2px 6px;border-radius:999px;
+      border:1px solid rgba(148,163,184,0.6);
+      background:rgba(15,23,42,0.9);font-size:9px;
+    }
+    .order-row-meta{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      font-size:10px;color:var(--muted);
+    }
+    .price-main{font-size:13px;font-weight:600;color:#f9fafb;}
+    .price-sub{font-size:10px;line-height:1.1;}
+    .progress-wrap{margin-top:4px;}
+    .progress-track{
+      height:4px;border-radius:999px;background:#020617;overflow:hidden;
+      flex-shrink:0;
+    }
+    .progress-bar{
+      height:100%;border-radius:inherit;
+      background:linear-gradient(90deg,#6366f1,#ec4899,#22c55e);
+      background-size:200% 100%;animation:pb 3s linear infinite;
+    }
+    @keyframes pb{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    .progress-steps{
+      display:flex;justify-content:space-between;margin-top:4px;
+      font-size:8px;color:var(--muted);
+    }
+    .step{position:relative;flex:1;text-align:center;}
+    .step::before{
+      content:"";position:absolute;top:-6px;left:50%;
+      transform:translateX(-50%);
+      width:6px;height:6px;border-radius:999px;background:#374151;
+    }
+    .step.active{color:#e5e7eb;}
+    .step.active::before{background:#6366f1;box-shadow:0 0 0 3px rgba(129,140,248,0.7);}
+    .order-actions{
+      margin-top:8px;display:flex;justify-content:space-between;align-items:center;
+      flex-shrink:0;
+    }
+    .btn-small{
+      border-radius:999px;padding:4px 8px;
+      border:1px solid rgba(148,163,184,0.7);
+      background:rgba(15,23,42,0.95);
+      color:var(--muted);font-size:9px;cursor:pointer;
+      transition:all .12s;
+    }
+    .btn-small.primary{border-color:rgba(96,165,250,0.9);color:#dbeafe;}
+    .btn-small.danger{border-color:rgba(248,113,113,0.95);color:#fecaca;}
+    .btn-small:hover{background:rgba(15,23,42,0.98);color:#e5e7eb;}
+    .empty-text{font-size:12px;color:var(--muted);padding:10px;}
+    @media(max-width:1040px){
+      .app-wrapper{grid-template-columns:1fr;max-width:900px;}
+      .left-panel{display:none;}
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="left-panel">
+    <div>
+      <div class="brand-row">
+        <div class="brand-logo"><div class="brand-inner">FK</div></div>
+        <div class="brand-text">
+          <span class="brand-title">Flipkart Pro</span>
+          <span class="brand-sub">e‑commerce console</span>
+        </div>
+      </div>
+      <div class="preview-box">
+        <div class="preview-tag">ORDERS COCKPIT</div>
+        <div class="preview-title">Track every shipment.</div>
+        <div class="preview-sub">
+          Full‑width dashboard with square product tiles, sharp images and a styled profile balance.
+        </div>
+        <div class="preview-pills">
+          <span class="preview-pill">Square cards</span>
+          <span class="preview-pill">Profile glow</span>
+          <span class="preview-pill">Balance chip</span>
+        </div>
+        <div class="preview-orbit"></div>
+      </div>
+    </div>
+    <div class="left-footer">
+      Demo only: credentials and balance are front‑end values.  
+      Connect to your backend to make them dynamic.
+    </div>
+  </aside>
+  <section class="right-panel">
+    <div id="loginSection">
+      <h2 class="login-title">Sign in to continue</h2>
+      <p class="login-sub">Use any email/password to open the enlarged orders dashboard.</p>
+      <div class="login-card">
+        <div class="field-row">
+          <label class="field-label">Email</label>
+          <input id="emailInput" type="email" class="field-input" placeholder="you@example.com" />
+        </div>
+        <div class="field-row">
+          <label class="field-label">Password</label>
+          <input id="passwordInput" type="password" class="field-input" placeholder="••••••••" />
+        </div>
+        <div class="login-inline">
+          <label class="remember-check">
+            <input type="checkbox" style="accent-color:#6366f1;width:12px;height:12px;" />
+            <span>Remember for 7 days</span>
+          </label>
+          <span>Forgot password?</span>
+        </div>
+        <button id="loginBtn" class="login-btn">Continue to orders</button>
+        <div class="login-meta">
+          Front‑end prototype. Replace this handler with real authentication later.
+        </div>
+      </div>
+    </div>
+    <div id="ordersSection">
+      <header class="orders-header">
+        <div>
+          <div class="orders-title">Orders overview</div>
+          <div class="orders-sub">Square cards, clear images, upgraded profile styling.</div>
+        </div>
+        <div class="user-pill">
+          <div class="user-avatar-ring">
+            <div class="user-avatar" id="userAvatar">U</div>
+          </div>
+          <span id="userEmail" class="user-email-text">user@example.com</span>
+          <span id="accountBalance" class="balance-pill">Balance: ₹15,230</span>
+          <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <div class="orders-tools">
+        <div>
+          <button class="pill-filter active" data-filter="All">All</button>
+          <button class="pill-filter" data-filter="Processing">Processing</button>
+          <button class="pill-filter" data-filter="Shipped">Shipped</button>
+          <button class="pill-filter" data-filter="Delivered">Delivered</button>
+        </div>
+        <div class="search-box">
+          <div class="search-icon">⌕</div>
+          <input id="searchInput" class="search-input" placeholder="Search orders or items" />
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </section>
+</div>
+<script>
+  const loginSection = document.getElementById("loginSection");
+  const ordersSection = document.getElementById("ordersSection");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const emailInput = document.getElementById("emailInput");
+  const passwordInput = document.getElementById("passwordInput");
+  const userEmailSpan = document.getElementById("userEmail");
+  const userAvatar = document.getElementById("userAvatar");
+  const accountBalanceSpan = document.getElementById("accountBalance");
+  const ordersListEl = document.getElementById("ordersList");
+  const searchInput = document.getElementById("searchInput");
+  const filterButtons = document.querySelectorAll(".pill-filter");
+
+  let demoBalance = 15230;
+
+  loginBtn.addEventListener("click", function () {
+    const email = emailInput.value.trim();
+    const pwd = passwordInput.value.trim();
+    if (!email || !pwd) {
+      alert("Enter email and password to continue.");
+      return;
+    }
+    userEmailSpan.textContent = email;
+    userAvatar.textContent = email.charAt(0).toUpperCase();
+    accountBalanceSpan.textContent = "Balance: ₹" + demoBalance.toLocaleString("en-IN");
+    passwordInput.value = "";
+    loginSection.style.display = "none";
+    ordersSection.style.display = "flex";
+  });
+
+  logoutBtn.addEventListener("click", function () {
+    emailInput.value = "";
+    passwordInput.value = "";
+    userEmailSpan.textContent = "user@example.com";
+    userAvatar.textContent = "U";
+    loginSection.style.display = "block";
+    ordersSection.style.display = "none";
+  });
+
+  const ORDERS = [
+    {
+      id: "#FK-20241",
+      date: "16 Dec · 10:12 AM",
+      status: "Shipped",
+      steps: ["Placed", "Packed", "Shipped", "Out for delivery", "Delivered"],
+      currentStep: 2,
+      items: ["Nothing Phone 2a", "Spigen Rugged Armor Case"],
+      total: "₹32,499",
+      eta: "Arriving tomorrow",
+      payment: "Prepaid",
+      image: "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=400"
+    },
+    {
+      id: "#FK-20218",
+      date: "15 Dec · 7:48 PM",
+      status: "Delivered",
+      steps: ["Placed", "Packed", "Shipped", "Delivered"],
+      currentStep: 3,
+      items: ["Sony WH‑CH720N Headphones"],
+      total: "₹8,499",
+      eta: "Delivered · 15 Dec",
+      payment: "Prepaid",
+      image: "https://images.pexels.com/photos/3394664/pexels-photo-3394664.jpeg?auto=compress&cs=tinysrgb&w=400"
+    }
+  ];
+
+  function progressWidth(order) {
+    const maxIndex = order.steps.length - 1;
+    const raw = (order.currentStep / maxIndex) * 100;
+    return Math.max(0, Math.min(100, raw));
+  }
+  function statusClass(status) {
+    if (status === "Shipped") return "shipped";
+    if (status === "Delivered") return "delivered";
+    return "processing";
+  }
+
+  function renderOrders(list) {
+    ordersListEl.innerHTML = "";
+    if (!list.length) {
+      ordersListEl.innerHTML = '<div class="empty-text">No orders match this filter.</div>';
+      return;
+    }
+    list.forEach((order) => {
+      const pWidth = progressWidth(order);
+      const badge = statusClass(order.status);
+      const itemsHtml = order.items
+        .map((it) => `<span class="tag">${it}</span>`)
+        .join("");
+      const stepsHtml = order.steps
+        .map((step, idx) => {
+          const cls = idx <= order.currentStep ? "step active" : "step";
+          return `<div class="${cls}">${step}</div>`;
+        })
+        .join("");
+      const imgSrc = order.image || "https://via.placeholder.com/270x120/020617/9ca3af?text=Product";
+
+      ordersListEl.innerHTML += `
+        <article class="order-card">
+          <div class="thumb-wrap">
+            <img src="${imgSrc}" alt="Product image" loading="lazy">
+            <div class="thumb-overlay"></div>
+          </div>
+          <div class="order-main">
+            <div>
+              <div class="order-row-top">
+                <div>
+                  <div class="order-id">${order.id}</div>
+                  <div class="order-date">${order.date}</div>
+                </div>
+                <span class="badge ${badge}">${order.status}</span>
+              </div>
+              <div class="product-main-name">${order.items[0] || "Product"}</div>
+              <div class="product-sub">
+                ${order.items.length > 1 ? `+ ${order.items.length - 1} more item(s)` : "E‑commerce order"}
+              </div>
+              <div class="order-items">
+                <div class="items-tags">${itemsHtml}</div>
+              </div>
+              <div class="order-row-meta">
+                <div>
+                  <div class="price-main">${order.total}</div>
+                  <div class="price-sub">${order.eta}</div>
+                </div>
+                <div class="price-sub" style="text-align:right;">
+                  <div>${order.payment}</div>
+                  <div>Standard delivery</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="progress-wrap">
+                <div class="progress-track">
+                  <div class="progress-bar" style="width:${pWidth}%"></div>
+                </div>
+                <div class="progress-steps">${stepsHtml}</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-small primary">Track</button>
+                <div>
+                  <button class="btn-small">Invoice</button>
+                  <button class="btn-small danger">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+  }
+
+  function applyFilters() {
+    const activeFilter = document.querySelector(".pill-filter.active").dataset.filter;
+    const term = searchInput.value.toLowerCase();
+    let filtered = ORDERS.slice();
+    if (activeFilter !== "All") {
+      filtered = filtered.filter((o) => o.status === activeFilter);
+    }
+    if (term) {
+      filtered = filtered.filter(
+        (o) =>
+          o.id.toLowerCase().includes(term) ||
+          o.items.some((it) => it.toLowerCase().includes(term))
+      );
+    }
+    renderOrders(filtered);
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+
+  renderOrders(ORDERS);
+</script>
+</body>
+</html>
